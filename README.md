@@ -197,3 +197,15 @@ design-research-synthesis-agent/
 | `models/text-embedding-004 is not found` | Google retired that model; this project uses `gemini-embedding-001`. |
 | `streamlit is not recognized` (Windows) | Run it through Python: `python -m streamlit run app.py`. |
 | ChromaDB install trouble | Use Python 3.12, which has the widest wheel support. |
+
+
+## Development and tests
+
+Install the optional test dependencies and run the unit tests:
+
+```bash
+pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+```
+
+Research-memory imports are safe to repeat: importing a study updates its existing chunks and removes obsolete chunks if the source document becomes shorter. Long paragraphs are split into bounded chunks instead of being silently dropped. Empty study names and empty documents are rejected.
